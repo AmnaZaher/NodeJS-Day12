@@ -1,16 +1,26 @@
 const mongoose = require('mongoose');
 
-const tokenSchema = new mongoose.Schema({
-    username: {
-        type: String,
-        required: true
+
+const token = new mongoose.Schema({
+    username : {
+        type : String,
+        required : true,
     },
-    createdAt: {
+    email : {
+        type : String,
+        required : true,
+    },
+    role : {
+        type : String,
+        enum : ['user', 'admin'],
+        default: "user" 
+    },
+     createdAt: {
         type: Date,
         default: Date.now,
-        expires: '60s'
+        expires: 60 * 60
     }
-});
+})
 
-const tokenData = mongoose.model('Token', tokenSchema);
-module.exports = tokenData;
+const tokenData = mongoose.model('token', token);
+module.exports = {tokenData}

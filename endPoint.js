@@ -1,11 +1,5 @@
-const app = require('./index');
-const register = require('./controllers/registerController');
-const login = require('./controllers/loginController');
-const users = require('./controllers/usersController');
-const deleteUser = require('./controllers/delete-userController');
+const {app} = require('./index');
+const {login} = require('./controllers/loginController')
 
 
-app.post('/register', register);
-app.post('/login', login);
-app.post('/users', users);
-app.delete('/delete-user', deleteUser);
+app.post('/login', login)
