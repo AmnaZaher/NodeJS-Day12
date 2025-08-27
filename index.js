@@ -1,5 +1,5 @@
 const express = require('express');
-const {connectDB} = require('./config/connDB');
+const {connectDB} = require('./config/connectDB');
 const path = require('path');
 const mongoose = require('mongoose');
 require('dotenv').config();
@@ -24,4 +24,4 @@ mongoose.connection.on('error', (err)=>{
     console.log(err);
 })
 
-module.exports = {app}
+module.exports = { app }

@@ -1,5 +1,5 @@
 const {UsersData} = require('../models/users');
-const {tokenData} = require('../models/token')
+const {tokenData} = require('../models/tokens')
 const bcrypt = require('bcrypt');
 
 const login = async(req,res) => {
@@ -7,7 +7,7 @@ const login = async(req,res) => {
     if (!username || !password){
         return res.json({message: "Username and Password required"})
     }
-    const getUser = await UsersData.findOne({username}); // {}
+    const getUser = await UsersData.findOne({username}); 
     if (!getUser){
         return res.json({message: "User not found"})
     }
